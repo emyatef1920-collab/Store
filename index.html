@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر ملابس | أزياء نسائية ورجالية وأطفال</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- الهيدر والتنقل -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">متجر ملابس</a>
+
+      <nav class="nav-links" aria-label="الأقسام الرئيسية">
+        <button class="nav-btn active" data-category="all">الكل</button>
+        <button class="nav-btn" data-category="women">نسائي</button>
+        <button class="nav-btn" data-category="men">رجالي</button>
+        <button class="nav-btn" data-category="kids">أطفال</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-admin-btn" class="btn btn-outline" type="button">
+          دخول الأدمن
+        </button>
+        <button id="open-cart-btn" class="btn btn-primary" type="button">
+          عربة التسوق (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- بانر ترحيبي وعروض -->
+    <section class="hero-banner">
+      <div>
+        <h1>أحدث تشكيلات الملابس لكل العائلة</h1>
+        <p>تشكيلات مختارة بعناية للنساء والرجال والأطفال مع تحديث فوري للعروض والمنتجات.</p>
+      </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section class="catalog-section">
+      <div class="section-header">
+        <h2 id="catalog-title">جميع المنتجات</h2>
+        <span id="products-status" class="status-text">جاري تحميل المنتجات...</span>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- لوحة تحكم الأدمن (تظهر بعد التحقق من صلاحية الأدمن) -->
+    <section id="admin-panel" class="admin-panel hidden" aria-label="لوحة تحكم الأدمن">
+      <div class="section-header">
+        <h2>لوحة تحكم الأدمن</h2>
+        <button id="admin-logout-btn" class="btn btn-outline" type="button">تسجيل الخروج</button>
+      </div>
+
+      <form id="add-product-form" class="card-form">
+        <h3>إضافة منتج أو عرض جديد</h3>
+        <div class="form-grid">
+          <label>
+            اسم المنتج
+            <input type="text" id="prod-name" required placeholder="مثال: جاكيت شتوي" />
+          </label>
+          <label>
+            القسم
+            <select id="prod-category" required>
+              <option value="women">نسائي</option>
+              <option value="men">رجالي</option>
+              <option value="kids">أطفال</option>
+            </select>
+          </label>
+          <label>
+            السعر (ج.م)
+            <input type="number" id="prod-price" min="1" step="0.01" required placeholder="450" />
+          </label>
+          <label>
+            رابط الصورة (URL)
+            <input type="url" id="prod-image" required placeholder="https://example.com/image.jpg" />
+          </label>
+        </div>
+        <label>
+          وصف المنتج / العرض
+          <textarea id="prod-desc" rows="2" placeholder="الخامة، المقاسات المتاحة، أو تفاصيل العرض"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">نشر المنتج</button>
+      </form>
+
+      <div class="admin-orders">
+        <h3>الطلبات الواردة</h3>
+        <div id="orders-list" class="orders-list">لا توجد طلبات حتى الآن.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة عربة التسوق وإتمام الطلب -->
+  <aside id="cart-drawer" class="drawer hidden" aria-label="عربة التسوق">
+    <div class="drawer-header">
+      <h2>عربة التسوق</h2>
+      <button id="close-cart-btn" class="close-btn" type="button" aria-label="إغلاق">×</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">
+      <p class="empty-msg">العربة فارغة حالياً.</p>
+    </div>
+
+    <div class="cart-summary">
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <strong><span id="cart-total">0</span> ج.م</strong>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <h3>إتمام الطلب</h3>
+        <label>
+          الاسم الكامل
+          <input type="text" id="customer-name" required placeholder="اكتب اسمك بالكامل" />
+        </label>
+        <label>
+          العنوان بالتفصيل
+          <textarea id="customer-address" rows="2" required placeholder="المحافظة، المدينة، الشارع، رقم العمارة/الشقة"></textarea>
+        </label>
+        <label>
+          رقم التليفون الأساسي
+          <input type="tel" id="customer-phone-1" required placeholder="01xxxxxxxxx" />
+        </label>
+        <label>
+          رقم تليفون إضافي
+          <input type="tel" id="customer-phone-2" required placeholder="01xxxxxxxxx" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width">تأكيد وإرسال الطلب</button>
+      </form>
+      <p id="order-feedback" class="feedback-msg"></p>
+    </div>
+  </aside>
+
+  <!-- نافذة تسجيل دخول الأدمن برقم الهاتف (OTP) -->
+  <div id="admin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="admin-modal-title">دخول الأدمن برقم الهاتف</h2>
+        <button id="close-admin-modal-btn" class="close-btn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div id="recaptcha-container"></div>
+
+      <form id="phone-auth-form" class="stack-form">
+        <label>
+          رقم هاتف الأدمن (مع كود الدولة مثل +20)
+          <input type="tel" id="admin-phone-input" required placeholder="+201141754681" />
+        </label>
+        <button type="submit" class="btn btn-primary">إرسال كود التحقق</button>
+      </form>
+
+      <form id="otp-verify-form" class="stack-form hidden">
+        <label>
+          كود التحقق المرسل في رسالة نصية
+          <input type="text" id="otp-code-input" required placeholder="أدخل الكود المكون من 6 أرقام" />
+        </label>
+        <button type="submit" class="btn btn-primary">تأكيد الدخول</button>
+      </form>
+
+      <p id="admin-auth-feedback" class="feedback-msg"></p>
+    </div>
+  </div>
+
+  <!-- مساعد الذكاء الاصطناعي (Gemini) -->
+  <div class="ai-widget">
+    <button id="ai-toggle-btn" class="ai-fab" type="button" aria-label="مساعد المتجر الذكي">
+      مساعد المتجر
+    </button>
+
+    <div id="ai-chat-box" class="ai-chat-box hidden" aria-label="محادثة مساعد الذكاء الاصطناعي">
+      <div class="ai-chat-header">
+        <div>
+          <strong>مساعد المتجر الذكي</strong>
+          <small class="block-hint">خدمة العملاء: 10 صباحاً - 6 مساءً</small>
+        </div>
+        <button id="close-ai-btn" class="close-btn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div id="ai-messages" class="ai-messages">
+        <div class="ai-msg bot">
+          أهلاً بك! اسألني عن الملابس النسائية أو الرجالية أو الأطفال، أو عن كيفية التواصل مع خدمة العملاء.
+        </div>
+      </div>
+
+      <form id="ai-chat-form" class="ai-chat-form">
+        <input type="text" id="ai-input" required placeholder="اكتب سؤالك هنا..." />
+        <button type="submit" class="btn btn-primary">إرسال</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- الفوتر بالتواصل المباشر وواتساب -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>إدارة المتجر وخدمة العملاء</strong>
+        <p>مواعيد العمل: يومياً من الساعة 10:00 صباحاً حتى 6:00 مساءً</p>
+      </div>
+      <div class="footer-contact">
+        <span>رقم الإدارة: <strong dir="ltr">01141754681</strong></span>
+        <a
+          href="https://wa.me/201141754681"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          تواصل عبر واتساب
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- تحميل Firebase SDK وملف app.js كـ Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
